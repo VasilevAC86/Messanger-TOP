@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            <h2>Maks</h2>
+            <span class="connection-status disconnected" id="connectionStatus">OffLine</span>            
+        </div>
+        <div class="client-info">
+            <div>
+                <span class="client-id" id="clientDisplay">Ожидание подключения...</span>                
+            </div>
+            <div>
+                <span class="online-users" id="onlineCount">Пользователей онлайн: 0</span>
+            </div>
+        </div>
+        <div class="error-message" id="errorMessage"></div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="chat-input-area">
+            <div class="chat-controls">
+                <select id="messageType">
+                    <option value="broadcast">Всем</option>
+                    <option value="chat">Личка</option>
+                </select>
+                <select id="recipientSelect" disabled>
+                    <option value="">Выберите получателя...</option>
+                </select>
+            </div>
+            <div class="message-input-group">
+                <input type="text" id="messageInput" placeholder="Введите сообщение...">
+                <button id="sendBtn" disabled>Отправить</button>
+            </div>
+        </div>
+    </div>
+    <script src="client.js"></script>
+</body>
+</html>
