@@ -1,17 +1,19 @@
 // Подкл. библиотеки
 const express = require("express");
 const http = require("http"); 
-const webSocet = require("ws");
+const WebSocket = require("ws");
 const cors = require("cors");
 const { type } = require("os");
 const { Cipheriv } = require("crypto");
 const { timeStamp } = require("console");
+const path = require("path");
 
 // Создаём приложение
 const app = express();
 const server = http.createServer(app); // создаём сервер для http-сокета
 const wss = new WebSocket.Server({server}); // сервер для общения по протоколу WebSocet
 
+app.use(express.static(path.resolve(__dirname, './static'))); // чтобы сервер нашёл подключение
 app.use(cors()); // Политика одного источника
 app.use(express.json); // для чтения тела запроса в формате .json
 

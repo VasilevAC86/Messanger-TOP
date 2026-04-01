@@ -1,4 +1,5 @@
-const SERVER_URL = 'ws://10.0.20.233:3000';
+//const SERVER_URL = 'ws://10.0.20.233:3000';
+const SERVER_URL = 'ws://localhost:3000';
 let ws = null; // Ссылка на web socet
 let clientID = null; // При подключении получим от сервера
 let clientsList = [];
