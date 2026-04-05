@@ -34,8 +34,8 @@ wss.on('connection', (ws, req) => {
 
     ws.on('message', (message) => {
         try {
-            const date = JSON.parse(message);
-            console.log(`Получено сообщение от ${clientID}: `, date);
+            const data = JSON.parse(message);
+            console.log(`Получено сообщение от ${clientID}: `, data);
 
             //Обработка сообщений
             handleMessage(clientID, data);
@@ -113,6 +113,6 @@ app.get('/', (req, res) => {
 
 const PORT = process.env.PORT || 3000; // Из файла конфигурации или 3000
 server.listen(PORT, () => {
-    console.log(`Сервер запущен по адресу: http://10.0.20.34:${PORT}`)
-    console.log(`WebSocet Доступен по адресу ws://10.0.20.34:${PORT}`)
+    console.log(`Сервер запущен по адресу: http://localhost:${PORT}`)
+    console.log(`WebSocet Доступен по адресу ws://localhost:${PORT}`)
 })
